@@ -1,4 +1,4 @@
-import portraitAsset from "@/assets/rajibhai-portrait-studio.png.asset.json";
+import portraitImg from "@/assets/rajibhai-portrait.jpg";
 import mediswiftImg from "@/assets/project-mediswift.png";
 import smartopdImg from "@/assets/project-smartopd.png";
 import anganwadiImg from "@/assets/project-anganwadi.png";
@@ -15,7 +15,7 @@ export const PROFILE = {
   email: "rajidubey73@gmail.com",
   phone: "+91 9699476949",
   phoneHref: "tel:+919699476949",
-  portraitUrl: portraitAsset.url,
+  portraitUrl: portraitImg,
   socials: {
     linkedin: "https://www.linkedin.com/in/rajibhai-dubey/",
     github: "https://github.com/rajibhaidubey",
