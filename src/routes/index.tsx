@@ -1,23 +1,44 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navbar } from "@/components/portfolio/Navbar";
+import { HeroSection } from "@/components/portfolio/HeroSection";
+import { AboutAndSkills } from "@/components/portfolio/AboutAndSkills";
+import { ExperienceAndProjects } from "@/components/portfolio/ExperienceAndProjects";
+import { AchievementsAndServices } from "@/components/portfolio/AchievementsAndServices";
+import { InterestsAndContact } from "@/components/portfolio/InterestsAndContact";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Rajibhai Dubey | Aspiring Software & Android Developer" },
+      {
+        name: "description",
+        content:
+          "Futuristic developer portfolio of Rajibhai Dubey, B.Tech CSE student at Government College of Engineering, Nagpur — Android Studio, Java, C, and industrial training.",
+      },
+      { property: "og:title", content: "Rajibhai Dubey | Software & Android Developer Portfolio" },
+      {
+        property: "og:description",
+        content:
+          "Explore Rajibhai Dubey's projects (MediSwift, SmartOPD, Anganwadi Connect), industrial training at Mountreach Solution Pvt. Ltd., and contact details.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: PortfolioPage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function PortfolioPage() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground selection:bg-electric/35 selection:text-foreground">
+      <Navbar />
+      <main>
+        <HeroSection />
+        <AboutAndSkills />
+        <ExperienceAndProjects />
+        <AchievementsAndServices />
+        <InterestsAndContact />
+      </main>
     </div>
   );
 }
