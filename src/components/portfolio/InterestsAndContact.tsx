@@ -18,8 +18,17 @@ import {
   Send,
   ArrowUp,
   CheckCircle2,
+  Loader2,
+  AlertCircle,
 } from "lucide-react";
 import { NAV_LINKS, PERSONAL_INTERESTS, PROFILE } from "@/data/portfolio";
+
+export const EMAILJS_CONFIG = {
+  endpoint: "https://api.emailjs.com/api/v1.0/email/send",
+  serviceId: "service_2cpad5r",
+  templateId: "template_rn8tuhs",
+  publicKey: "ty0y_hs2zkCW0OypG",
+} as const;
 
 const INTEREST_ICONS = {
   singing: Music,
@@ -37,21 +46,30 @@ export function InterestsAndContact() {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedSubject = subject.trim();
+    const trimmedMessage = message.trim();
+
     const nextErrors: Record<string, string> = {};
-    if (!name.trim() || name.trim().length < 2) {
+    if (!trimmedName || trimmedName.length < 2) {
       nextErrors["name"] = "Please enter your name (at least 2 characters).";
     }
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       nextErrors["email"] = "Please enter a valid email address.";
     }
-    if (!subject.trim() || subject.trim().length < 3) {
+    if (!trimmedSubject || trimmedSubject.length < 3) {
       nextErrors["subject"] = "Please add a short subject.";
     }
-    if (!message.trim() || message.trim().length < 10) {
+    if (!trimmedMessage || trimmedMessage.length < 10) {
       nextErrors["message"] = "Please write a message of at least 10 characters.";
     }
 
@@ -62,12 +80,50 @@ export function InterestsAndContact() {
     }
 
     setErrors({});
-    setSubmitted(true);
-    toast.success("Message validated! You can also reach Rajibhai directly via email.");
-    setName("");
-    setEmail("");
-    setSubject("");
-    setMessage("");
+    setSubmitted(false);
+    setSubmitError(null);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(EMAILJS_CONFIG.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service_id: EMAILJS_CONFIG.serviceId,
+          template_id: EMAILJS_CONFIG.templateId,
+          user_id: EMAILJS_CONFIG.publicKey,
+          template_params: {
+            name: trimmedName,
+            from_name: trimmedName,
+            email: trimmedEmail,
+            from_email: trimmedEmail,
+            reply_to: trimmedEmail,
+            subject: trimmedSubject,
+            title: trimmedSubject,
+            message: trimmedMessage,
+            to_name: PROFILE.displayName,
+          },
+        }),
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text().catch(() => "");
+        throw new Error(errorText || `Email service returned status ${response.status}`);
+      }
+
+      setSubmitted(true);
+      toast.success("Message sent! Rajibhai will receive it in his Gmail inbox.");
+      setName("");
+      setEmail("");
+      setSubject("");
+      setMessage("");
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : "Unable to send message.";
+      setSubmitError(detail);
+      toast.error("Could not send your message right now. Please try again or email directly.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -253,8 +309,9 @@ export function InterestsAndContact() {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
+                      disabled={isSubmitting}
                       placeholder="Recruiter or collaborator name"
-                      className="mt-1.5 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-cyan-glow focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-cyan-glow focus:outline-none disabled:opacity-60"
                     />
                     {errors["name"] && (
                       <p className="mt-1 text-xs text-destructive">{errors["name"]}</p>
@@ -270,8 +327,9 @@ export function InterestsAndContact() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
+                      disabled={isSubmitting}
                       placeholder="you@example.com"
-                      className="mt-1.5 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-cyan-glow focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-cyan-glow focus:outline-none disabled:opacity-60"
                     />
                     {errors["email"] && (
                       <p className="mt-1 text-xs text-destructive">{errors["email"]}</p>
@@ -288,8 +346,9 @@ export function InterestsAndContact() {
                     type="text"
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
+                    disabled={isSubmitting}
                     placeholder="Internship, Android project, or hackathon invite"
-                    className="mt-1.5 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-cyan-glow focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-cyan-glow focus:outline-none disabled:opacity-60"
                   />
                   {errors["subject"] && (
                     <p className="mt-1 text-xs text-destructive">{errors["subject"]}</p>
@@ -305,8 +364,9 @@ export function InterestsAndContact() {
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
+                    disabled={isSubmitting}
                     placeholder="Share a bit about your idea or opportunity..."
-                    className="mt-1.5 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-cyan-glow focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-cyan-glow focus:outline-none disabled:opacity-60"
                   />
                   {errors["message"] && (
                     <p className="mt-1 text-xs text-destructive">{errors["message"]}</p>
@@ -315,18 +375,43 @@ export function InterestsAndContact() {
 
                 <button
                   type="submit"
-                  className="btn-electric inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold sm:w-auto"
+                  disabled={isSubmitting}
+                  className="btn-electric inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
                 >
-                  Send Message
-                  <Send className="h-4 w-4" />
+                  {isSubmitting ? (
+                    <>
+                      Sending...
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    </>
+                  ) : (
+                    <>
+                      Send Message
+                      <Send className="h-4 w-4" />
+                    </>
+                  )}
                 </button>
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-2xl border border-destructive/40 bg-destructive/10 p-4 text-xs text-foreground"
+                  >
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+                    <span>
+                      Delivery failed ({submitError}). Please try again or email directly at{" "}
+                      <a href={`mailto:${PROFILE.email}`} className="underline">
+                        {PROFILE.email}
+                      </a>
+                      .
+                    </span>
+                  </div>
+                )}
 
                 {submitted && (
                   <div className="flex items-start gap-2.5 rounded-2xl border border-cyan-glow/35 bg-cyan-glow/10 p-4 text-xs text-foreground">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-glow" />
                     <span>
-                      Thanks for reaching out! Your message passed validation locally — for an
-                      instant email reply, click{" "}
+                      Message sent! Thanks for reaching out — your note has been delivered to{" "}
                       <a href={`mailto:${PROFILE.email}`} className="underline">
                         {PROFILE.email}
                       </a>
