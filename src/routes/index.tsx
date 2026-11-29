@@ -14,7 +14,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Futuristic developer portfolio of Rajibhai Dubey, B.Tech CSE student at Government College of Engineering, Nagpur — Android Studio, Java, C, and industrial training.",
+          "Futuristic developer portfolio of Rajibhai Dubey, B.Tech CSE student at Government College of Engineering, Nagpur — Android Studio, Java, C, C++, XML, DSA, and industrial training.",
       },
       { property: "og:title", content: "Rajibhai Dubey | Software & Android Developer Portfolio" },
       {

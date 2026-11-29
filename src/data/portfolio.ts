@@ -44,7 +44,7 @@ export const NAV_LINKS = [
 
 export const ABOUT_PARAGRAPHS = [
   "I am a Second Year B.Tech Computer Science and Engineering student at Government College of Engineering, Nagpur (GCOEN) with a strong drive for software development, mobile application engineering, and structured problem-solving.",
-  "Through hands-on practice with Java, C programming, Git, GitHub, and Android Studio — along with two months of industrial training in Mobile Application Development at Mountreach Solution Pvt. Ltd. — I enjoy building practical applications that solve everyday challenges.",
+  "Through hands-on practice with Java, C, C++, XML, data structures and algorithms, Git, GitHub, and Android Studio — along with two months of industrial training in Mobile Application Development at Mountreach Solution Pvt. Ltd. — I enjoy building practical applications that solve everyday challenges.",
   "Beyond writing code, I bring strong management, communication, teamwork, and analytical thinking to every project, guided by continuous learning and curiosity for emerging technologies.",
 ] as const;
 
@@ -76,9 +76,9 @@ export const SKILL_GROUPS = [
   {
     id: "languages",
     title: "Programming Languages",
-    subtitle: "Core languages for structured software and mobile logic",
+    subtitle: "Core languages and problem-solving foundations for software and mobile logic",
     featured: false,
-    items: ["Java", "C Programming"],
+    items: ["Java", "C", "C++", "XML", "DSA"],
   },
   {
     id: "tools",
