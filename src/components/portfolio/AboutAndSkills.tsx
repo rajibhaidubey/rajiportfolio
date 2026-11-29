@@ -50,7 +50,7 @@ export function AboutAndSkills() {
                     <img
                       src={PROFILE.portraitUrl}
                       alt="Rajibhai Dubey"
-                      className="h-full w-full rounded-full object-cover object-top"
+                      className="h-full w-full rounded-full object-cover object-[50%_16%]"
                     />
                   </div>
                 </div>

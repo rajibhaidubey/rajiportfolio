@@ -1,4 +1,4 @@
-import portraitAsset from "@/assets/rajibhai-portrait.jpg.asset.json";
+import portraitAsset from "@/assets/rajibhai-portrait-studio.png.asset.json";
 import mediswiftImg from "@/assets/project-mediswift.png";
 import smartopdImg from "@/assets/project-smartopd.png";
 import anganwadiImg from "@/assets/project-anganwadi.png";

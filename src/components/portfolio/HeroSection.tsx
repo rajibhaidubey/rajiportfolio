@@ -155,7 +155,7 @@ export function HeroSection() {
                 <img
                   src={PROFILE.portraitUrl}
                   alt="Rajibhai Dubey portrait"
-                  className="h-full w-full rounded-[1.5rem] object-cover object-top"
+                  className="h-full w-full rounded-[1.5rem] object-cover object-[50%_16%]"
                 />
               </div>
             </div>
