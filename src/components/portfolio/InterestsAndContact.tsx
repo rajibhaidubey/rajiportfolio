@@ -72,6 +72,7 @@ export function InterestsAndContact() {
 
   return (
     <>
+      <div aria-hidden="true" className="section-divider mx-auto max-w-5xl" />
       <section id="interests" className="relative py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
@@ -112,7 +113,7 @@ export function InterestsAndContact() {
                     index === PERSONAL_INTERESTS.length - 1 ? "sm:col-span-2 lg:col-span-2" : ""
                   }`}
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet/25 text-cyan-glow">
+                  <span className="icon-plinth inline-flex h-10 w-10 items-center justify-center rounded-xl text-cyan-glow">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 font-display text-base font-bold text-foreground">
@@ -171,7 +172,7 @@ export function InterestsAndContact() {
                 href={`mailto:${PROFILE.email}`}
                 className="glass-card flex items-center gap-4 rounded-2xl p-5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-electric/20 text-cyan-glow">
+                <span className="icon-plinth flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-cyan-glow">
                   <Mail className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
@@ -186,7 +187,7 @@ export function InterestsAndContact() {
                 href={PROFILE.phoneHref}
                 className="glass-card flex items-center gap-4 rounded-2xl p-5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-electric/20 text-cyan-glow">
+                <span className="icon-plinth flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-cyan-glow">
                   <Phone className="h-5 w-5" />
                 </span>
                 <div>
@@ -198,7 +199,7 @@ export function InterestsAndContact() {
               </a>
 
               <div className="glass-panel flex items-center gap-4 rounded-2xl p-5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet/25 text-cyan-glow">
+                <span className="icon-plinth flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-cyan-glow">
                   <MapPin className="h-5 w-5" />
                 </span>
                 <div>

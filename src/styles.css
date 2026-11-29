@@ -202,55 +202,88 @@
   }
 }
 
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
 @utility glass-panel {
   background: linear-gradient(
     145deg,
-    color-mix(in oklab, var(--card) 74%, transparent),
-    color-mix(in oklab, var(--background) 82%, transparent)
+    color-mix(in oklab, var(--card) 78%, transparent),
+    color-mix(in oklab, var(--background) 86%, transparent)
   );
-  backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid color-mix(in oklab, var(--electric) 24%, transparent);
+  backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid color-mix(in oklab, var(--electric) 28%, transparent);
   box-shadow:
-    0 18px 42px -18px oklch(0.05 0.02 264 / 75%),
-    inset 0 1px 0 0 oklch(0.95 0.03 250 / 10%);
+    0 20px 46px -18px oklch(0.04 0.02 264 / 82%),
+    inset 0 1px 0 0 oklch(0.96 0.03 240 / 14%),
+    inset 0 -1px 0 0 oklch(0.64 0.22 256 / 8%);
 }
 
 @utility glass-card {
   background: linear-gradient(
     160deg,
-    color-mix(in oklab, var(--card) 68%, transparent),
-    color-mix(in oklab, var(--background) 84%, transparent)
+    color-mix(in oklab, var(--card) 72%, transparent),
+    color-mix(in oklab, var(--background) 88%, transparent)
   );
-  backdrop-filter: blur(16px) saturate(135%);
-  border: 1px solid color-mix(in oklab, var(--electric) 22%, transparent);
+  backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid color-mix(in oklab, var(--electric) 24%, transparent);
   box-shadow:
-    0 16px 36px -20px oklch(0.04 0.02 264 / 80%),
-    inset 0 1px 0 0 oklch(0.95 0.03 250 / 9%);
+    0 18px 40px -20px oklch(0.03 0.02 264 / 85%),
+    inset 0 1px 0 0 oklch(0.96 0.03 240 / 12%);
   transition:
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 240ms ease,
-    box-shadow 240ms ease;
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    background 260ms ease;
 
   &:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in oklab, var(--cyan-glow) 52%, transparent);
+    transform: translateY(-5px);
+    border-color: color-mix(in oklab, var(--cyan-glow) 58%, transparent);
     box-shadow:
-      0 22px 48px -18px color-mix(in oklab, var(--electric) 34%, transparent),
-      inset 0 1px 0 0 oklch(0.95 0.04 230 / 16%);
+      0 26px 56px -18px color-mix(in oklab, var(--electric) 42%, transparent),
+      0 0 24px -8px color-mix(in oklab, var(--cyan-glow) 28%, transparent),
+      inset 0 1px 0 0 oklch(0.96 0.04 220 / 22%);
   }
 }
 
 @utility glass-card-featured {
   background: linear-gradient(
     145deg,
-    color-mix(in oklab, var(--electric) 28%, var(--card)),
-    color-mix(in oklab, var(--violet) 24%, var(--background))
+    color-mix(in oklab, var(--electric) 32%, var(--card)),
+    color-mix(in oklab, var(--violet) 26%, var(--background))
   );
-  backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid color-mix(in oklab, var(--cyan-glow) 46%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid color-mix(in oklab, var(--cyan-glow) 52%, transparent);
   box-shadow:
-    0 24px 56px -18px color-mix(in oklab, var(--electric) 38%, transparent),
-    inset 0 1px 0 0 oklch(0.96 0.03 230 / 20%);
+    0 28px 64px -18px color-mix(in oklab, var(--electric) 46%, transparent),
+    0 0 32px -10px color-mix(in oklab, var(--violet) 34%, transparent),
+    inset 0 1px 0 0 oklch(0.97 0.04 220 / 24%);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow:
+      0 32px 72px -18px color-mix(in oklab, var(--electric) 55%, transparent),
+      0 0 38px -8px color-mix(in oklab, var(--cyan-glow) 36%, transparent),
+      inset 0 1px 0 0 oklch(0.98 0.04 220 / 28%);
+  }
 }
 
 @utility text-gradient-electric {
@@ -281,19 +314,75 @@
 }
 
 @utility btn-electric {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(115deg, var(--electric), var(--violet));
   color: var(--primary-foreground);
-  box-shadow: 0 12px 30px -10px color-mix(in oklab, var(--electric) 65%, transparent);
+  box-shadow:
+    0 12px 32px -10px color-mix(in oklab, var(--electric) 70%, transparent),
+    inset 0 1px 0 0 oklch(0.98 0.02 240 / 28%);
   transition:
     transform 200ms ease,
     box-shadow 200ms ease,
     filter 200ms ease;
 
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, oklch(0.98 0.01 240 / 24%), transparent);
+    transform: translateX(-140%) skewX(-18deg);
+    pointer-events: none;
+  }
+
   &:hover {
     transform: translateY(-2px);
     filter: brightness(1.08);
-    box-shadow: 0 16px 36px -10px color-mix(in oklab, var(--cyan-glow) 60%, transparent);
+    box-shadow:
+      0 18px 40px -10px color-mix(in oklab, var(--cyan-glow) 65%, transparent),
+      inset 0 1px 0 0 oklch(0.98 0.02 240 / 35%);
   }
+
+  &:hover::after {
+    animation: shimmer-sweep 750ms ease;
+  }
+}
+
+@utility holo-ring {
+  background: conic-gradient(
+    from 0deg,
+    var(--cyan-glow),
+    var(--electric),
+    var(--violet),
+    transparent 65%,
+    var(--cyan-glow)
+  );
+  animation: spin-slow 12s linear infinite;
+}
+
+@utility section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--electric) 38%, transparent) 30%,
+    color-mix(in oklab, var(--cyan-glow) 45%, transparent) 50%,
+    color-mix(in oklab, var(--violet) 38%, transparent) 70%,
+    transparent
+  );
+}
+
+@utility icon-plinth {
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--electric) 26%, transparent),
+    color-mix(in oklab, var(--violet) 22%, transparent)
+  );
+  border: 1px solid color-mix(in oklab, var(--cyan-glow) 28%, transparent);
+  box-shadow:
+    0 10px 24px -10px color-mix(in oklab, var(--electric) 50%, transparent),
+    inset 0 1px 0 0 oklch(0.96 0.03 220 / 22%);
 }
 
 @utility animate-float-slow {

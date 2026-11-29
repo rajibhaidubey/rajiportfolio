@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AmbientChrome } from "@/components/portfolio/AmbientChrome";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { HeroSection } from "@/components/portfolio/HeroSection";
 import { AboutAndSkills } from "@/components/portfolio/AboutAndSkills";
@@ -30,9 +31,10 @@ export const Route = createFileRoute("/")({
 
 function PortfolioPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-electric/35 selection:text-foreground">
+    <div className="relative min-h-screen bg-background text-foreground selection:bg-electric/35 selection:text-foreground">
+      <AmbientChrome />
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <HeroSection />
         <AboutAndSkills />
         <ExperienceAndProjects />

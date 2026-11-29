@@ -24,6 +24,7 @@ const GROUP_ICONS = {
 export function AboutAndSkills() {
   return (
     <>
+      <div aria-hidden="true" className="section-divider mx-auto max-w-5xl" />
       <section id="about" className="relative overflow-x-clip py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -43,12 +44,15 @@ export function AboutAndSkills() {
                   aria-hidden="true"
                   className="absolute inset-4 rounded-full bg-gradient-to-tr from-electric/35 via-violet/25 to-cyan-glow/30 blur-xl"
                 />
-                <div className="glass-panel relative h-60 w-60 overflow-hidden rounded-full p-2 sm:h-68 sm:w-68">
-                  <img
-                    src={PROFILE.portraitUrl}
-                    alt="Rajibhai Dubey"
-                    className="h-full w-full rounded-full object-cover object-top"
-                  />
+                <div className="relative h-60 w-60 overflow-hidden rounded-full p-[2.5px] sm:h-68 sm:w-68">
+                  <div aria-hidden="true" className="holo-ring absolute -inset-6 opacity-80" />
+                  <div className="glass-panel relative h-full w-full overflow-hidden rounded-full p-2">
+                    <img
+                      src={PROFILE.portraitUrl}
+                      alt="Rajibhai Dubey"
+                      className="h-full w-full rounded-full object-cover object-top"
+                    />
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -74,8 +78,8 @@ export function AboutAndSkills() {
               </div>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                <div className="glass-panel flex items-start gap-3 rounded-2xl p-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-electric/20 text-cyan-glow">
+                <div className="glass-card flex items-start gap-3 rounded-2xl p-4">
+                  <span className="icon-plinth flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-cyan-glow">
                     <GraduationCap className="h-5 w-5" />
                   </span>
                   <div>
@@ -88,8 +92,8 @@ export function AboutAndSkills() {
                   </div>
                 </div>
 
-                <div className="glass-panel flex items-start gap-3 rounded-2xl p-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet/25 text-cyan-glow">
+                <div className="glass-card flex items-start gap-3 rounded-2xl p-4">
+                  <span className="icon-plinth flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-cyan-glow">
                     <Briefcase className="h-5 w-5" />
                   </span>
                   <div>
@@ -146,6 +150,7 @@ export function AboutAndSkills() {
         </div>
       </section>
 
+      <div aria-hidden="true" className="section-divider mx-auto max-w-5xl" />
       <section id="skills" className="relative py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -175,9 +180,14 @@ export function AboutAndSkills() {
                     group.featured ? "glass-card-featured" : "glass-card"
                   }`}
                 >
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-electric/20 text-cyan-glow">
-                    <Icon className="h-6 w-6" />
-                  </span>
+                  <div className="flex items-center justify-between">
+                    <span className="icon-plinth inline-flex h-12 w-12 items-center justify-center rounded-2xl text-cyan-glow">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <span className="font-mono text-[11px] tracking-widest text-muted-foreground">
+                      0{index + 1}
+                    </span>
+                  </div>
                   <h3 className="mt-5 font-display text-xl font-bold text-foreground">
                     {group.title}
                   </h3>

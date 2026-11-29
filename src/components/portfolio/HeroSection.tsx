@@ -1,6 +1,16 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail, Sparkles, GraduationCap, Smartphone } from "lucide-react";
+import {
+  ArrowRight,
+  Mail,
+  Sparkles,
+  GraduationCap,
+  Smartphone,
+  Linkedin,
+  Github,
+  Instagram,
+  ChevronDown,
+} from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { HeroCanvas3D } from "./HeroCanvas3D";
 
@@ -41,7 +51,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="bg-hero-backdrop relative overflow-hidden pt-28 pb-20 sm:pt-32 lg:pt-36 lg:pb-24"
+      className="bg-hero-backdrop relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-20"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         <motion.div
@@ -89,6 +99,40 @@ export function HeroSection() {
               Let&apos;s Connect
             </a>
           </div>
+
+          <div className="mt-7 flex items-center gap-3">
+            <span className="font-mono text-[11px] tracking-widest text-muted-foreground uppercase">
+              Connect
+            </span>
+            <span aria-hidden="true" className="h-px w-8 bg-border" />
+            <a
+              href={PROFILE.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="glass-panel inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:border-cyan-glow/50 hover:text-cyan-glow"
+            >
+              <Linkedin className="h-4 w-4" />
+            </a>
+            <a
+              href={PROFILE.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="glass-panel inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:border-cyan-glow/50 hover:text-cyan-glow"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+            <a
+              href={PROFILE.socials.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram profile"
+              className="glass-panel inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:border-cyan-glow/50 hover:text-cyan-glow"
+            >
+              <Instagram className="h-4 w-4" />
+            </a>
+          </div>
         </motion.div>
 
         <motion.div
@@ -105,16 +149,19 @@ export function HeroSection() {
               className="animate-pulse-orbit absolute h-64 w-64 rounded-full bg-electric/20 blur-3xl sm:h-72 sm:w-72"
             />
 
-            <div className="glass-panel relative z-10 h-60 w-60 overflow-hidden rounded-[2rem] p-2 sm:h-72 sm:w-72">
-              <img
-                src={PROFILE.portraitUrl}
-                alt="Rajibhai Dubey portrait"
-                className="h-full w-full rounded-[1.55rem] object-cover object-top"
-              />
+            <div className="relative z-10 h-60 w-60 overflow-hidden rounded-[2.1rem] p-[2.5px] sm:h-72 sm:w-72">
+              <div aria-hidden="true" className="holo-ring absolute -inset-6 opacity-85" />
+              <div className="glass-panel relative h-full w-full overflow-hidden rounded-[1.95rem] p-2">
+                <img
+                  src={PROFILE.portraitUrl}
+                  alt="Rajibhai Dubey portrait"
+                  className="h-full w-full rounded-[1.5rem] object-cover object-top"
+                />
+              </div>
             </div>
 
             <div className="glass-panel animate-float-slow absolute top-5 right-0 z-20 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:right-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-electric/20 text-cyan-glow">
+              <span className="icon-plinth flex h-8 w-8 items-center justify-center rounded-xl text-cyan-glow">
                 <GraduationCap className="h-4 w-4" />
               </span>
               <div className="leading-tight">
@@ -124,7 +171,7 @@ export function HeroSection() {
             </div>
 
             <div className="glass-panel animate-float-slow absolute bottom-5 left-0 z-20 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:left-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet/25 text-cyan-glow">
+              <span className="icon-plinth flex h-8 w-8 items-center justify-center rounded-xl text-cyan-glow">
                 <Smartphone className="h-4 w-4" />
               </span>
               <div className="leading-tight">
@@ -134,6 +181,17 @@ export function HeroSection() {
             </div>
           </div>
         </motion.div>
+      </div>
+
+      <div className="mt-10 flex justify-center">
+        <a
+          href="#about"
+          aria-label="Scroll to About Me"
+          className="glass-panel inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-cyan-glow"
+        >
+          <span>Scroll</span>
+          <ChevronDown className="h-3.5 w-3.5 animate-bounce" />
+        </a>
       </div>
     </section>
   );

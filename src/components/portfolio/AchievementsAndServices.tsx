@@ -30,6 +30,7 @@ const SERVICE_ICONS = {
 export function AchievementsAndServices() {
   return (
     <>
+      <div aria-hidden="true" className="section-divider mx-auto max-w-5xl" />
       <section id="achievements" className="relative py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
@@ -69,7 +70,7 @@ export function AchievementsAndServices() {
                 className="glass-card flex flex-col rounded-3xl p-6"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-electric/20 text-cyan-glow">
+                  <span className="icon-plinth inline-flex h-10 w-10 items-center justify-center rounded-xl text-cyan-glow">
                     <Award className="h-5 w-5" />
                   </span>
                   <span className="rounded-full border border-gold-accent/35 bg-gold-accent/10 px-2.5 py-1 font-mono text-[10px] font-medium text-gold-accent">
@@ -91,6 +92,7 @@ export function AchievementsAndServices() {
         </div>
       </section>
 
+      <div aria-hidden="true" className="section-divider mx-auto max-w-5xl" />
       <section id="services" className="relative py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -121,7 +123,7 @@ export function AchievementsAndServices() {
                     isFeatured ? "glass-card-featured" : "glass-card"
                   } ${index === SERVICES.length - 1 ? "sm:col-span-2 lg:col-span-3" : ""}`}
                 >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-electric/20 text-cyan-glow">
+                  <span className="icon-plinth inline-flex h-11 w-11 items-center justify-center rounded-2xl text-cyan-glow">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 font-display text-lg font-bold text-foreground">

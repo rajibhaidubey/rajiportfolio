@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NAV_LINKS, PROFILE } from "@/data/portfolio";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeId, setActiveId] = useState("#home");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -12,37 +14,80 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const ids = NAV_LINKS.map((l) => l.href.slice(1));
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        const top = visible[0];
+        if (top?.target.id) {
+          setActiveId(`#${top.target.id}`);
+        }
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.4, 0.7] },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "glass-panel py-3" : "bg-transparent py-5"
+        scrolled ? "px-3 pt-3 sm:px-6" : "py-5"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div
+        className={`mx-auto flex max-w-6xl items-center justify-between transition-all duration-300 ${
+          scrolled ? "glass-panel rounded-full px-5 py-2.5" : "px-4 sm:px-6 lg:px-8"
+        }`}
+      >
         <a
           href="#home"
-          className="font-display text-lg font-bold tracking-wider text-foreground transition-opacity hover:opacity-90"
+          className="flex items-center gap-2 font-display text-lg font-bold tracking-wider text-foreground transition-opacity hover:opacity-90"
         >
-          {PROFILE.shortBrand}
-          <span className="text-cyan-glow">.</span>
+          <span className="h-2 w-2 rounded-full bg-cyan-glow shadow-[0_0_12px_var(--cyan-glow)]" />
+          <span>
+            {PROFILE.shortBrand}
+            <span className="text-cyan-glow">.</span>
+          </span>
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map((item) => {
+            const isActive = activeId === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-full border border-cyan-glow/30 bg-electric/18"
+                  />
+                )}
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="hidden md:block">
           <a
             href="#contact"
-            className="btn-electric inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold"
+            className="btn-electric inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold"
           >
             Let&apos;s Connect
             <ArrowUpRight className="h-4 w-4" />

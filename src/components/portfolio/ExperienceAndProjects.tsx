@@ -21,6 +21,7 @@ export function ExperienceAndProjects() {
 
   return (
     <>
+      <div aria-hidden="true" className="section-divider mx-auto max-w-5xl" />
       <section id="experience" className="relative py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -47,7 +48,7 @@ export function ExperienceAndProjects() {
             <div className="glass-card-featured relative rounded-3xl p-6 sm:ml-12 sm:p-8">
               <span
                 aria-hidden="true"
-                className="absolute top-8 -left-[2.15rem] hidden h-4 w-4 rounded-full border-2 border-cyan-glow bg-background sm:block"
+                className="absolute top-8 -left-[2.15rem] hidden h-4 w-4 rounded-full border-2 border-cyan-glow bg-background shadow-[0_0_16px_var(--cyan-glow)] sm:block"
               />
 
               <div className="flex flex-wrap items-start justify-between gap-4">
@@ -81,7 +82,7 @@ export function ExperienceAndProjects() {
                 {EXPERIENCE_ITEM.highlights.map((item) => (
                   <li
                     key={item.slice(0, 20)}
-                    className="rounded-2xl border border-border/70 bg-background/50 p-4 text-sm leading-relaxed text-muted-foreground"
+                    className="rounded-2xl border border-border/70 border-t-cyan-glow/40 bg-background/55 p-4 text-sm leading-relaxed text-muted-foreground"
                   >
                     {item}
                   </li>
@@ -92,6 +93,7 @@ export function ExperienceAndProjects() {
         </div>
       </section>
 
+      <div aria-hidden="true" className="section-divider mx-auto max-w-5xl" />
       <section id="projects" className="relative py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -121,6 +123,10 @@ export function ExperienceAndProjects() {
                     src={project.image}
                     alt={`${project.name} application preview`}
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-background/15 to-transparent"
                   />
                   {project.isPlaceholder && (
                     <span className="glass-panel absolute top-3 right-3 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium text-gold-accent">
